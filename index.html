@@ -66,73 +66,81 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center p-4">
 
-    <div class="w-full max-w-2xl">
+    <div class="w-full max-w-3xl">
         <header class="text-center mb-8">
             <h1 class="text-4xl font-black text-yellow-500 tracking-tighter italic uppercase">69 NEWTONMETER</h1>
             <p class="text-slate-400 font-mono text-sm uppercase tracking-widest">Werderstraße 69 • Karlsruhe</p>
         </header>
 
-        <div class="flex flex-col lg:flex-row gap-8 justify-center items-start">
+        <div class="flex flex-col lg:flex-row gap-8 justify-center items-center lg:items-start">
             
             <!-- Linke Seite: Steuerung -->
             <div class="w-full lg:w-3/5 space-y-6 no-print">
                 
                 <!-- Standard Items -->
                 <section>
-                    <h2 class="text-xs font-bold uppercase text-slate-500 mb-3 tracking-widest border-b border-slate-800 pb-1">Sortiment</h2>
-                    <div class="grid grid-cols-2 gap-2 max-h-[400px] overflow-y-auto pr-2 menu-scroll">
-                        <button onclick="addItem('1 Glas Wasser', 0.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                    <h2 class="text-xs font-bold uppercase text-slate-500 mb-3 tracking-widest border-b border-slate-800 pb-1 text-center lg:text-left">Sortiment</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 max-h-[500px] overflow-y-auto pr-2 menu-scroll">
+                        <button onclick="addItem('1 Glas Wasser', 0.50)" class="btn-item bg-slate-900 border border-blue-600 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">🚰</span><span class="text-sm font-bold">Wasser</span>
-                            <span class="block text-[10px] text-slate-500">0,50€</span>
+                            <span class="block text-[10px] text-blue-400">0,50€</span>
                         </button>
-                        <button onclick="addItem('Bier', 1.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('Bier', 1.50)" class="btn-item bg-slate-900 border border-yellow-600 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">🍺</span><span class="text-sm font-bold">Bier</span>
-                            <span class="block text-[10px] text-slate-500">1,50€</span>
+                            <span class="block text-[10px] text-yellow-400">1,50€</span>
                         </button>
-                        <button onclick="addItem('Paulaner Spezi', 2.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('Paulaner Spezi', 1.50)" class="btn-item bg-slate-900 border border-orange-600 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">🥤</span><span class="text-sm font-bold">Spezi</span>
-                            <span class="block text-[10px] text-slate-500">2,00€</span>
+                            <span class="block text-[10px] text-orange-400">1,50€</span>
                         </button>
-                        <button onclick="addItem('Kaffee', 1.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('Kaffee', 1.00)" class="btn-item bg-slate-900 border border-amber-800 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">☕</span><span class="text-sm font-bold">Kaffee</span>
-                            <span class="block text-[10px] text-slate-500">1,50€</span>
+                            <span class="block text-[10px] text-amber-500">1,00€</span>
                         </button>
-                        <button onclick="addItem('Espresso', 1.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('Espresso', 1.00)" class="btn-item bg-slate-900 border border-stone-600 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">☕️</span><span class="text-sm font-bold">Espresso</span>
-                            <span class="block text-[10px] text-slate-500">1,00€</span>
+                            <span class="block text-[10px] text-stone-400">1,00€</span>
                         </button>
-                        <button onclick="addItem('Playstation-Nutz.', 3.00)" class="btn-item bg-blue-900/30 border border-blue-800 p-3 rounded-lg text-left hover:bg-blue-800/40">
-                            <span class="block text-xl">🎮</span><span class="text-sm font-bold">Playstation</span>
-                            <span class="block text-[10px] text-blue-400">3,00€</span>
+                        <button onclick="addItem('Zocken', 2.00)" class="btn-item bg-slate-900 border border-blue-500 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🎮</span><span class="text-sm font-bold">Zocken</span>
+                            <span class="block text-[10px] text-blue-400">2,00€</span>
                         </button>
-                        <button onclick="addItem('Snacks', 0.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('Handy laden', 1.00)" class="btn-item bg-slate-900 border border-lime-500 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">⚡</span><span class="text-sm font-bold">Handy laden</span>
+                            <span class="block text-[10px] text-lime-400">1,00€</span>
+                        </button>
+                        <button onclick="addItem('Duschen', 3.00)" class="btn-item bg-slate-900 border border-cyan-500 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🚿</span><span class="text-sm font-bold">Duschen</span>
+                            <span class="block text-[10px] text-cyan-400">3,00€</span>
+                        </button>
+                        <button onclick="addItem('Übernachtung', 5.00)" class="btn-item bg-slate-900 border border-purple-600 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🛌</span><span class="text-sm font-bold">Übernachtung</span>
+                            <span class="block text-[10px] text-purple-400">5,00€</span>
+                        </button>
+                        <button onclick="addItem('Snacks', 0.50)" class="btn-item bg-slate-900 border border-orange-400 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">🥨</span><span class="text-sm font-bold">Snacks</span>
-                            <span class="block text-[10px] text-slate-500">0,50€</span>
+                            <span class="block text-[10px] text-orange-300">0,50€</span>
                         </button>
-                        <button onclick="addItem('WC-Nutzung', 0.69)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('WC-Nutzung', 0.69)" class="btn-item bg-slate-900 border border-slate-500 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">🚽</span><span class="text-sm font-bold">WC (1x)</span>
-                            <span class="block text-[10px] text-slate-500">0,69€</span>
+                            <span class="block text-[10px] text-slate-400">0,69€</span>
                         </button>
-                        <button onclick="addItem('Reinigung', 5.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                        <button onclick="addItem('Reinigung', 5.00)" class="btn-item bg-slate-900 border border-red-600 p-3 rounded-lg text-left hover:bg-slate-800">
                             <span class="block text-xl">🧹</span><span class="text-sm font-bold">Reinigung</span>
-                            <span class="block text-[10px] text-slate-500">5,00€</span>
-                        </button>
-                        <button onclick="addItem('Heizungspausch.', 1.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
-                            <span class="block text-xl">🔥</span><span class="text-sm font-bold">Heizung</span>
-                            <span class="block text-[10px] text-slate-500">1,00€</span>
+                            <span class="block text-[10px] text-red-500">5,00€</span>
                         </button>
                     </div>
                 </section>
 
                 <!-- Eigenes Item Feld -->
                 <section class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                    <h2 class="text-xs font-bold uppercase text-yellow-600 mb-3 tracking-widest">Eigenes Item</h2>
+                    <h2 class="text-xs font-bold uppercase text-yellow-600 mb-3 tracking-widest text-center lg:text-left">Eigenes Item</h2>
                     <div class="space-y-3">
                         <input type="text" id="custom-name" placeholder="Bezeichnung" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm focus:outline-none focus:border-yellow-500">
                         <div class="flex gap-2">
                             <input type="number" id="custom-price" step="0.01" placeholder="Preis (€)" class="flex-1 bg-slate-950 border border-slate-700 rounded p-2 text-sm focus:outline-none focus:border-yellow-500">
                             <button onclick="addCustomItem()" class="bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-2 rounded font-bold text-sm transition-colors">
-                                Hinzufügen
+                                OK
                             </button>
                         </div>
                     </div>
@@ -144,7 +152,7 @@
                             <span>🖨️</span> Beleg drucken
                         </button>
                         <button onclick="saveAsImage()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase text-sm italic">
-                            <span>🖼️</span> Als Bild speichern
+                            <span>🖼️</span> Als Bild
                         </button>
                     </div>
                     <button onclick="resetReceipt()" class="bg-slate-800 hover:bg-red-900 text-slate-400 hover:text-white py-3 rounded-xl transition-all font-bold text-xs uppercase tracking-widest">
@@ -154,9 +162,9 @@
             </div>
 
             <!-- Rechte Seite: Beleg-Vorschau -->
-            <div class="flex-1 flex justify-center">
+            <div class="w-full lg:w-auto flex justify-center">
                 <div class="bg-white text-black p-4 shadow-2xl rounded-sm overflow-hidden" 
-                     style="width: 50mm; min-height: 110mm;" id="receipt-area">
+                     style="width: 50mm; min-height: 115mm;" id="receipt-area">
                     
                     <div class="receipt-font text-[10pt] leading-tight">
                         <div class="text-center font-bold text-[12pt] mb-1 italic">69 Newtonmeter</div>
@@ -182,11 +190,10 @@
 
                         <div class="text-center text-[7pt] mb-6">
                             *** VIELEN DANK ***<br>
-                            WWW.69NEWOTNMETER.DE
+                            Instagram: @69newtonmeter
                         </div>
 
                         <div class="w-full flex flex-col items-center mt-4">
-                            <!-- SVG Breite auf 130px (ca. 34mm) festgesetzt für den Beleg -->
                             <svg id="barcode" width="130" height="30"></svg>
                             <div class="text-center text-[6pt] mt-1 font-mono uppercase" id="barcode-number"></div>
                         </div>
@@ -196,7 +203,7 @@
         </div>
 
         <footer class="mt-12 text-center text-slate-600 text-[10px] pb-8 no-print uppercase tracking-widest">
-            69 Newtonmeter Receipt Engine v3.3
+            69 Newtonmeter Receipt Engine v3.5
         </footer>
     </div>
 
@@ -225,7 +232,6 @@
             let currentX = 0;
             const barCount = 30;
 
-            // Balken generieren
             for(let i=0; i < barCount; i++) {
                 let width = Math.random() > 0.5 ? 2 : 1;
                 if(Math.random() > 0.15) {
@@ -234,7 +240,6 @@
                 currentX += width + (Math.random() > 0.7 ? 2 : 1);
             }
 
-            // Berechne den Offset um die Balkengruppe innerhalb der 130px SVG Breite zu zentrieren
             const svgWidth = 130;
             const offset = (svgWidth - currentX) / 2;
             
@@ -287,7 +292,7 @@
         function saveAsImage() {
             const receipt = document.getElementById('receipt-area');
             html2canvas(receipt, {
-                scale: 3, // Höhere Qualität
+                scale: 3,
                 backgroundColor: "#ffffff",
                 logging: false
             }).then(canvas => {
