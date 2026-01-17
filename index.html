@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>69Newotnmeter - Beleg-Editor</title>
+    <title>69 Newtonmeter - Beleg-Editor</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bibliothek für das Speichern als Bild -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
 
@@ -66,7 +68,7 @@
 
     <div class="w-full max-w-2xl">
         <header class="text-center mb-8">
-            <h1 class="text-4xl font-black text-yellow-500 tracking-tighter italic uppercase">69NEWOTNMETER</h1>
+            <h1 class="text-4xl font-black text-yellow-500 tracking-tighter italic uppercase">69 NEWTONMETER</h1>
             <p class="text-slate-400 font-mono text-sm uppercase tracking-widest">Werderstraße 69 • Karlsruhe</p>
         </header>
 
@@ -136,11 +138,16 @@
                     </div>
                 </section>
 
-                <div class="flex gap-2">
-                    <button onclick="window.print()" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase text-sm italic">
-                        <span>🖨️</span> Beleg drucken
-                    </button>
-                    <button onclick="resetReceipt()" class="bg-slate-800 hover:bg-red-900 text-slate-400 hover:text-white px-6 rounded-xl transition-all font-bold text-xs">
+                <div class="flex flex-col gap-2">
+                    <div class="flex gap-2">
+                        <button onclick="window.print()" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase text-sm italic">
+                            <span>🖨️</span> Beleg drucken
+                        </button>
+                        <button onclick="saveAsImage()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase text-sm italic">
+                            <span>🖼️</span> Als Bild speichern
+                        </button>
+                    </div>
+                    <button onclick="resetReceipt()" class="bg-slate-800 hover:bg-red-900 text-slate-400 hover:text-white py-3 rounded-xl transition-all font-bold text-xs uppercase tracking-widest">
                         RESET
                     </button>
                 </div>
@@ -152,7 +159,7 @@
                      style="width: 50mm; min-height: 110mm;" id="receipt-area">
                     
                     <div class="receipt-font text-[10pt] leading-tight">
-                        <div class="text-center font-bold text-[12pt] mb-1 italic">69Newotnmeter</div>
+                        <div class="text-center font-bold text-[12pt] mb-1 italic">69 Newtonmeter</div>
                         <div class="text-center text-[8pt] mb-2 italic border-b border-black pb-2">
                             Werderstraße 69<br>76137 Karlsruhe
                         </div>
@@ -189,7 +196,7 @@
         </div>
 
         <footer class="mt-12 text-center text-slate-600 text-[10px] pb-8 no-print uppercase tracking-widest">
-            69Newotnmeter Receipt Engine v3.2
+            69 Newtonmeter Receipt Engine v3.3
         </footer>
     </div>
 
@@ -275,6 +282,21 @@
             totalDisplay.innerText = '0,00€';
             generateBarcode();
             updateDateTime();
+        }
+
+        function saveAsImage() {
+            const receipt = document.getElementById('receipt-area');
+            html2canvas(receipt, {
+                scale: 3, // Höhere Qualität
+                backgroundColor: "#ffffff",
+                logging: false
+            }).then(canvas => {
+                const link = document.createElement('a');
+                const timestamp = new Date().getTime();
+                link.download = `69Newtonmeter_Beleg_${timestamp}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
         }
 
         window.onload = () => {
