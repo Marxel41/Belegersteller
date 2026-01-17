@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>69Newotnmeter - Beleg-Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+        /* Druck-spezifische Stile */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receipt-area, #receipt-area * {
+                visibility: visible;
+            }
+            #receipt-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 48mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            @page {
+                margin: 0;
+                size: auto;
+            }
+        }
+
+        .receipt-font {
+            font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+        }
+
+        .btn-item {
+            transition: all 0.1s ease;
+        }
+        .btn-item:active {
+            transform: scale(0.98);
+        }
+        
+        /* Scrollbar für das Menü */
+        .menu-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .menu-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+
+        /* Zentrierung des Barcodes */
+        #barcode {
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center p-4">
+
+    <div class="w-full max-w-2xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-black text-yellow-500 tracking-tighter italic uppercase">69NEWOTNMETER</h1>
+            <p class="text-slate-400 font-mono text-sm uppercase tracking-widest">Werderstraße 69 • Karlsruhe</p>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8 justify-center items-start">
+            
+            <!-- Linke Seite: Steuerung -->
+            <div class="w-full lg:w-3/5 space-y-6 no-print">
+                
+                <!-- Standard Items -->
+                <section>
+                    <h2 class="text-xs font-bold uppercase text-slate-500 mb-3 tracking-widest border-b border-slate-800 pb-1">Sortiment</h2>
+                    <div class="grid grid-cols-2 gap-2 max-h-[400px] overflow-y-auto pr-2 menu-scroll">
+                        <button onclick="addItem('1 Glas Wasser', 0.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🚰</span><span class="text-sm font-bold">Wasser</span>
+                            <span class="block text-[10px] text-slate-500">0,50€</span>
+                        </button>
+                        <button onclick="addItem('Bier', 1.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🍺</span><span class="text-sm font-bold">Bier</span>
+                            <span class="block text-[10px] text-slate-500">1,50€</span>
+                        </button>
+                        <button onclick="addItem('Paulaner Spezi', 2.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🥤</span><span class="text-sm font-bold">Spezi</span>
+                            <span class="block text-[10px] text-slate-500">2,00€</span>
+                        </button>
+                        <button onclick="addItem('Kaffee', 1.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">☕</span><span class="text-sm font-bold">Kaffee</span>
+                            <span class="block text-[10px] text-slate-500">1,50€</span>
+                        </button>
+                        <button onclick="addItem('Espresso', 1.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">☕️</span><span class="text-sm font-bold">Espresso</span>
+                            <span class="block text-[10px] text-slate-500">1,00€</span>
+                        </button>
+                        <button onclick="addItem('Playstation-Nutz.', 3.00)" class="btn-item bg-blue-900/30 border border-blue-800 p-3 rounded-lg text-left hover:bg-blue-800/40">
+                            <span class="block text-xl">🎮</span><span class="text-sm font-bold">Playstation</span>
+                            <span class="block text-[10px] text-blue-400">3,00€</span>
+                        </button>
+                        <button onclick="addItem('Snacks', 0.50)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🥨</span><span class="text-sm font-bold">Snacks</span>
+                            <span class="block text-[10px] text-slate-500">0,50€</span>
+                        </button>
+                        <button onclick="addItem('WC-Nutzung', 0.69)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🚽</span><span class="text-sm font-bold">WC (1x)</span>
+                            <span class="block text-[10px] text-slate-500">0,69€</span>
+                        </button>
+                        <button onclick="addItem('Reinigung', 5.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🧹</span><span class="text-sm font-bold">Reinigung</span>
+                            <span class="block text-[10px] text-slate-500">5,00€</span>
+                        </button>
+                        <button onclick="addItem('Heizungspausch.', 1.00)" class="btn-item bg-slate-900 border border-slate-800 p-3 rounded-lg text-left hover:bg-slate-800">
+                            <span class="block text-xl">🔥</span><span class="text-sm font-bold">Heizung</span>
+                            <span class="block text-[10px] text-slate-500">1,00€</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Eigenes Item Feld -->
+                <section class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                    <h2 class="text-xs font-bold uppercase text-yellow-600 mb-3 tracking-widest">Eigenes Item</h2>
+                    <div class="space-y-3">
+                        <input type="text" id="custom-name" placeholder="Bezeichnung" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-sm focus:outline-none focus:border-yellow-500">
+                        <div class="flex gap-2">
+                            <input type="number" id="custom-price" step="0.01" placeholder="Preis (€)" class="flex-1 bg-slate-950 border border-slate-700 rounded p-2 text-sm focus:outline-none focus:border-yellow-500">
+                            <button onclick="addCustomItem()" class="bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-2 rounded font-bold text-sm transition-colors">
+                                Hinzufügen
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="flex gap-2">
+                    <button onclick="window.print()" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase text-sm italic">
+                        <span>🖨️</span> Beleg drucken
+                    </button>
+                    <button onclick="resetReceipt()" class="bg-slate-800 hover:bg-red-900 text-slate-400 hover:text-white px-6 rounded-xl transition-all font-bold text-xs">
+                        RESET
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rechte Seite: Beleg-Vorschau -->
+            <div class="flex-1 flex justify-center">
+                <div class="bg-white text-black p-4 shadow-2xl rounded-sm overflow-hidden" 
+                     style="width: 50mm; min-height: 110mm;" id="receipt-area">
+                    
+                    <div class="receipt-font text-[10pt] leading-tight">
+                        <div class="text-center font-bold text-[12pt] mb-1 italic">69Newotnmeter</div>
+                        <div class="text-center text-[8pt] mb-2 italic border-b border-black pb-2">
+                            Werderstraße 69<br>76137 Karlsruhe
+                        </div>
+                        
+                        <div class="flex justify-between text-[7pt] mb-3 font-bold">
+                            <span id="receipt-date">Datum: --.--.--</span>
+                            <span id="receipt-time">--:--</span>
+                        </div>
+
+                        <div id="items-container" class="mb-4 min-h-[50px]">
+                            <!-- Dynamische Liste -->
+                        </div>
+
+                        <div class="border-t border-dashed border-black pt-2 mb-4">
+                            <div class="flex justify-between font-bold text-[12pt]">
+                                <span>GESAMT</span>
+                                <span id="total-sum">0,00€</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-[7pt] mb-6">
+                            *** VIELEN DANK ***<br>
+                            WWW.69NEWOTNMETER.DE
+                        </div>
+
+                        <div class="w-full flex flex-col items-center mt-4">
+                            <!-- SVG Breite auf 130px (ca. 34mm) festgesetzt für den Beleg -->
+                            <svg id="barcode" width="130" height="30"></svg>
+                            <div class="text-center text-[6pt] mt-1 font-mono uppercase" id="barcode-number"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center text-slate-600 text-[10px] pb-8 no-print uppercase tracking-widest">
+            69Newotnmeter Receipt Engine v3.2
+        </footer>
+    </div>
+
+    <script>
+        let total = 0;
+        const itemsContainer = document.getElementById('items-container');
+        const totalDisplay = document.getElementById('total-sum');
+        const dateDisplay = document.getElementById('receipt-date');
+        const timeDisplay = document.getElementById('receipt-time');
+        const barcodeNum = document.getElementById('barcode-number');
+
+        function updateDateTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
+            const timeStr = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            dateDisplay.innerText = `Datum: ${dateStr}`;
+            timeDisplay.innerText = timeStr;
+        }
+
+        function generateBarcode() {
+            const svg = document.getElementById('barcode');
+            const code = Math.random().toString(36).substring(2, 10).toUpperCase();
+            barcodeNum.innerText = `* ${code} *`;
+            
+            let barsHtml = "";
+            let currentX = 0;
+            const barCount = 30;
+
+            // Balken generieren
+            for(let i=0; i < barCount; i++) {
+                let width = Math.random() > 0.5 ? 2 : 1;
+                if(Math.random() > 0.15) {
+                    barsHtml += `<rect x="${currentX}" y="0" width="${width}" height="30" fill="black"/>`;
+                }
+                currentX += width + (Math.random() > 0.7 ? 2 : 1);
+            }
+
+            // Berechne den Offset um die Balkengruppe innerhalb der 130px SVG Breite zu zentrieren
+            const svgWidth = 130;
+            const offset = (svgWidth - currentX) / 2;
+            
+            svg.innerHTML = `
+                <rect width="${svgWidth}" height="30" fill="white"/>
+                <g transform="translate(${offset}, 0)">
+                    ${barsHtml}
+                </g>
+            `;
+        }
+
+        function addItem(name, price) {
+            updateDateTime();
+            total += parseFloat(price);
+            
+            const itemRow = document.createElement('div');
+            itemRow.className = 'flex justify-between text-[9pt] mb-1';
+            itemRow.innerHTML = `<span>${name}</span> <span>${price.toFixed(2).replace('.', ',')}€</span>`;
+            
+            itemsContainer.appendChild(itemRow);
+            totalDisplay.innerText = total.toFixed(2).replace('.', ',') + '€';
+            
+            const area = document.getElementById('receipt-area');
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function addCustomItem() {
+            const nameInput = document.getElementById('custom-name');
+            const priceInput = document.getElementById('custom-price');
+            
+            const name = nameInput.value.trim();
+            const price = parseFloat(priceInput.value);
+
+            if (name && !isNaN(price)) {
+                addItem(name, price);
+                nameInput.value = '';
+                priceInput.value = '';
+                nameInput.focus();
+            }
+        }
+
+        function resetReceipt() {
+            itemsContainer.innerHTML = '';
+            total = 0;
+            totalDisplay.innerText = '0,00€';
+            generateBarcode();
+            updateDateTime();
+        }
+
+        window.onload = () => {
+            updateDateTime();
+            generateBarcode();
+        };
+
+        window.onbeforeprint = updateDateTime;
+    </script>
+</body>
+</html>
